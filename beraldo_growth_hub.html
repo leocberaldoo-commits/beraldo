@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beraldo — Hub de Estratégia</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f0e;
+  --bg2: #161614;
+  --bg3: #1e1e1b;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8e5de;
+  --text2: #8a8780;
+  --text3: #5a5855;
+  --teal: #2dd4a0;
+  --teal-dim: rgba(45,212,160,0.12);
+  --teal-border: rgba(45,212,160,0.3);
+  --amber: #f5a623;
+  --amber-dim: rgba(245,166,35,0.1);
+  --amber-border: rgba(245,166,35,0.3);
+  --blue: #5b9cf6;
+  --blue-dim: rgba(91,156,246,0.1);
+  --coral: #f06a50;
+  --coral-dim: rgba(240,106,80,0.1);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.1);
+  --green: #86efac;
+  --green-dim: rgba(134,239,172,0.1);
+  --r: 8px;
+  --r2: 12px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* LAYOUT */
+.app { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 24px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  z-index: 100;
+}
+.main {
+  margin-left: 220px;
+  flex: 1;
+  max-width: 900px;
+  padding: 40px 40px 80px;
+}
+
+/* SIDEBAR */
+.logo {
+  padding: 0 20px 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.logo-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+  letter-spacing: .02em;
+}
+.logo-tag {
+  font-size: 11px;
+  color: var(--teal);
+  font-family: 'DM Mono', monospace;
+  margin-top: 2px;
+}
+.nav-section {
+  padding: 6px 20px 4px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  font-family: 'DM Mono', monospace;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 20px;
+  font-size: 13px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .15s;
+  border-left: 2px solid transparent;
+  text-decoration: none;
+}
+.nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.nav-item.active {
+  color: var(--teal);
+  background: var(--teal-dim);
+  border-left-color: var(--teal);
+}
+.nav-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.sidebar-meta {
+  margin-top: auto;
+  padding: 16px 20px 0;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text3);
+  font-family: 'DM Mono', monospace;
+}
+
+/* SECTIONS */
+.section { display: none; }
+.section.active { display: block; }
+
+/* PAGE HEADER */
+.page-header { margin-bottom: 32px; }
+.page-kicker {
+  font-size: 11px;
+  font-family: 'DM Mono', monospace;
+  color: var(--teal);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.page-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+.page-sub { font-size: 13px; color: var(--text2); max-width: 560px; line-height: 1.6; }
+
+/* CARDS */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+}
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.card-body { font-size: 13px; color: var(--text2); line-height: 1.65; }
+
+/* GRIDS */
+.g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.g4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 16px; }
+
+/* METRIC */
+.metric {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 14px 16px;
+}
+.metric-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; font-family: 'DM Mono', monospace; }
+.metric-val {
+  font-size: 24px;
+  font-weight: 500;
+  font-family: 'Syne', sans-serif;
+  color: var(--text);
+  line-height: 1.1;
+}
+.metric-sub { font-size: 11px; color: var(--text3); margin-top: 3px; }
+
+/* BADGES / TAGS */
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: .03em;
+}
+.badge-teal { background: var(--teal-dim); color: var(--teal); border: 1px solid var(--teal-border); }
+.badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-border); }
+.badge-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(91,156,246,0.3); }
+.badge-coral { background: var(--coral-dim); color: var(--coral); border: 1px solid rgba(240,106,80,0.3); }
+.badge-purple { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(167,139,250,0.3); }
+.badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(134,239,172,0.3); }
+
+/* ACCENT CARDS */
+.ac {
+  border-left: 2px solid;
+  border-radius: 0 var(--r) var(--r) 0;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ac strong { display: block; font-size: 12px; font-weight: 500; margin-bottom: 3px; }
+.ac-teal { background: var(--teal-dim); border-color: var(--teal); color: var(--teal); }
+.ac-amber { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+.ac-blue { background: var(--blue-dim); border-color: var(--blue); color: var(--blue); }
+.ac-coral { background: var(--coral-dim); border-color: var(--coral); color: var(--coral); }
+.ac-purple { background: var(--purple-dim); border-color: var(--purple); color: var(--purple); }
+.ac-teal p, .ac-amber p, .ac-blue p, .ac-coral p, .ac-purple p { color: var(--text2); font-size: 12px; margin-top: 2px; }
+
+/* STEPS */
+.step { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 500;
+  flex-shrink: 0;
+  font-family: 'DM Mono', monospace;
+}
+.step-body { flex: 1; }
+.step-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.step-desc { font-size: 12px; color: var(--text2); line-height: 1.55; margin-top: 2px; }
+
+/* SCRIPT BOX */
+.script {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.script-label { font-size: 10px; font-family: 'DM Mono', monospace; color: var(--text3); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .06em; }
+.script-text { font-size: 13px; color: var(--text); line-height: 1.65; font-style: italic; }
+
+/* WARN / INFO / OK */
+.warn { background: rgba(245,166,35,0.07); border: 1px solid rgba(245,166,35,0.2); border-radius: var(--r); padding: 10px 14px; margin-bottom: 8px; font-size: 12px; color: #c89020; line-height: 1.55; }
+.info-box { background: rgba(91,156,246,0.07); border: 1px solid rgba(91,156,246,0.2); border-radius: var(--r); padding: 10px 14px; margin-bottom: 12px; font-size: 12px; color: #7baaee; line-height: 1.55; }
+.ok { background: rgba(45,212,160,0.07); border: 1px solid rgba(45,212,160,0.2); border-radius: var(--r); padding: 10px 14px; margin-bottom: 8px; font-size: 12px; color: #2dd4a0; line-height: 1.55; }
+
+/* SECTION DIVIDER */
+.sec-div {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+/* SECTION LABEL */
+.sec-label { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+.sec-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 12px; line-height: 1.3; }
+
+/* WEEK TABLE */
+.week-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.week-table th { padding: 8px 10px; text-align: left; font-weight: 500; color: var(--text3); font-family: 'DM Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--border); }
+.week-table td { padding: 9px 10px; vertical-align: top; border-bottom: 1px solid var(--border); color: var(--text2); line-height: 1.5; }
+.week-table tr:last-child td { border-bottom: none; }
+.week-table td:first-child { color: var(--text); font-weight: 500; white-space: nowrap; }
+
+/* FUNNEL */
+.funnel-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.funnel-label { font-size: 12px; color: var(--text2); min-width: 140px; }
+.funnel-bar-bg { flex: 1; height: 6px; background: var(--bg3); border-radius: 999px; overflow: hidden; }
+.funnel-bar { height: 100%; border-radius: 999px; }
+.funnel-val { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--text3); min-width: 40px; text-align: right; }
+
+/* ROADMAP */
+.roadmap-item {
+  display: grid;
+  grid-template-columns: 90px 1fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: start;
+}
+.rm-period { background: var(--bg3); border-radius: var(--r); padding: 6px 8px; text-align: center; }
+.rm-period strong { display: block; font-size: 12px; font-weight: 500; color: var(--text); font-family: 'DM Mono', monospace; }
+.rm-period span { font-size: 10px; color: var(--text3); }
+.rm-cell { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r); padding: 7px 10px; font-size: 12px; color: var(--text2); line-height: 1.45; }
+
+/* PROGRESS */
+.prog-item { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+.prog-label { font-size: 12px; color: var(--text2); min-width: 170px; }
+.prog-bg { flex: 1; height: 5px; background: var(--bg3); border-radius: 999px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 999px; }
+.prog-val { font-size: 11px; color: var(--text3); min-width: 44px; text-align: right; font-family: 'DM Mono', monospace; }
+
+/* CHECKLIST */
+.checklist { list-style: none; }
+.checklist li {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px; color: var(--text2);
+  cursor: pointer;
+  transition: color .15s;
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li:hover { color: var(--text); }
+.checklist li.checked { color: var(--text3); text-decoration: line-through; }
+.check-box {
+  width: 18px; height: 18px;
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+  transition: all .15s;
+}
+.checklist li.checked .check-box { background: var(--teal); border-color: var(--teal); }
+.check-tick { color: var(--bg); font-size: 11px; font-weight: 700; display: none; }
+.checklist li.checked .check-tick { display: block; }
+
+/* MOTOR CARD */
+.motor-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r2);
+  padding: 16px 18px;
+  background: var(--bg2);
+}
+.motor-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.motor-num { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--text3); }
+.motor-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.motor-desc { font-size: 12px; color: var(--text2); line-height: 1.5; margin-bottom: 10px; }
+.motor-val { font-size: 20px; font-weight: 500; font-family: 'Syne', sans-serif; color: var(--text); }
+.motor-val-sub { font-size: 11px; color: var(--text3); }
+
+/* OBJECTION */
+.obj-item { margin-bottom: 8px; }
+.obj-q { font-size: 12px; font-weight: 500; color: var(--amber); margin-bottom: 3px; }
+.obj-a { font-size: 12px; color: var(--text2); line-height: 1.55; padding-left: 10px; border-left: 2px solid var(--amber-border); }
+
+/* TABS */
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; background: var(--bg3); border-radius: var(--r); padding: 4px; border: 1px solid var(--border); width: fit-content; }
+.tab {
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all .15s;
+}
+.tab:hover { color: var(--text); }
+.tab.active { background: var(--bg2); color: var(--text); border: 1px solid var(--border2); }
+
+/* TOGGLE SECTION */
+.toggle-header {
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+.toggle-header:hover .toggle-label { color: var(--text); }
+.toggle-label { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--text2); transition: color .15s; }
+.toggle-icon { font-size: 16px; color: var(--text3); transition: transform .2s; }
+.toggle-icon.open { transform: rotate(90deg); }
+.toggle-body { padding: 14px 0 6px; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 999px; }
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .sidebar { width: 100%; height: auto; position: static; padding: 16px 0 8px; flex-direction: row; flex-wrap: wrap; overflow-x: auto; }
+  .main { margin-left: 0; padding: 20px 16px 60px; }
+  .logo { display: none; }
+  .nav-section { display: none; }
+  .nav-item { padding: 6px 12px; font-size: 12px; white-space: nowrap; }
+  .sidebar-meta { display: none; }
+  .app { flex-direction: column; }
+  .roadmap-item { grid-template-columns: 1fr; }
+  .week-table { font-size: 11px; }
+  .week-table th:nth-child(3), .week-table td:nth-child(3) { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="logo">
+    <div class="logo-name">Beraldo BMC</div>
+    <div class="logo-tag">// hub estratégico</div>
+  </div>
+
+  <div class="nav-section">Visão geral</div>
+  <a class="nav-item active" onclick="show('dashboard')">
+    <span class="nav-dot"></span> Dashboard
+  </a>
+  <a class="nav-item" onclick="show('motores')">
+    <span class="nav-dot"></span> 3 Motores
+  </a>
+  <a class="nav-item" onclick="show('roadmap')">
+    <span class="nav-dot"></span> Roadmap 12 meses
+  </a>
+
+  <div class="nav-section" style="margin-top:8px">Execução</div>
+  <a class="nav-item" onclick="show('prospeccao')">
+    <span class="nav-dot"></span> Prospecção industrial
+  </a>
+  <a class="nav-item" onclick="show('scripts')">
+    <span class="nav-dot"></span> Scripts de venda
+  </a>
+  <a class="nav-item" onclick="show('objecoes')">
+    <span class="nav-dot"></span> Objeções
+  </a>
+  <a class="nav-item" onclick="show('semana')">
+    <span class="nav-dot"></span> Semana padrão
+  </a>
+
+  <div class="nav-section" style="margin-top:8px">Framework G4</div>
+  <a class="nav-item" onclick="show('pmf')">
+    <span class="nav-dot"></span> PMF & Pilares
+  </a>
+  <a class="nav-item" onclick="show('canais')">
+    <span class="nav-dot"></span> Canais certos
+  </a>
+  <a class="nav-item" onclick="show('metricas')">
+    <span class="nav-dot"></span> Métricas
+  </a>
+  <a class="nav-item" onclick="show('riscos')">
+    <span class="nav-dot"></span> Riscos
+  </a>
+
+  <div class="nav-section" style="margin-top:8px">Revisão</div>
+  <a class="nav-item" onclick="show('checklist')">
+    <span class="nav-dot"></span> Checklist semanal
+  </a>
+
+  <div class="sidebar-meta">
+    Beraldo Mangueiras<br>SJoBV — 2026
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section active">
+  <div class="page-header">
+    <div class="page-kicker">Visão geral</div>
+    <div class="page-title">Rota para R$100k</div>
+    <div class="page-sub">De R$40k para R$100k em 12 meses. Três motores, um funil, uma North Star Metric.</div>
+  </div>
+
+  <div class="g4">
+    <div class="metric"><div class="metric-label">hoje</div><div class="metric-val">R$40k</div><div class="metric-sub">faturamento/mês</div></div>
+    <div class="metric"><div class="metric-label">meta 12 meses</div><div class="metric-val">R$100k</div><div class="metric-sub">+150%</div></div>
+    <div class="metric"><div class="metric-label">gap mensal</div><div class="metric-val">R$60k</div><div class="metric-sub">a construir</div></div>
+    <div class="metric"><div class="metric-label">equipe</div><div class="metric-val">2</div><div class="metric-sub">você + funcionário</div></div>
+  </div>
+
+  <div class="info-box"><strong>North Star Metric da Beraldo:</strong> Contratos de suporte ativos + mangueiras prensadas no cliente por mês. Não é faturamento — é o indicador que, quando sobe, o faturamento segue. Meça isso toda semana.</div>
+
+  <div class="sec-label">Os 3 motores de receita</div>
+  <div class="g3">
+    <div class="motor-card" style="border-color:rgba(45,212,160,0.3)">
+      <div class="motor-header"><span class="motor-num">Motor 01</span><span class="badge badge-teal">base atual</span></div>
+      <div class="motor-title">Clientes industriais</div>
+      <div class="motor-desc">Prospecção ativa. Entrada pela prensagem hidráulica. 8–12 indústrias em carteira.</div>
+      <div class="motor-val">R$40–50k<span class="motor-val-sub">/mês potencial</span></div>
+    </div>
+    <div class="motor-card" style="border-color:rgba(245,166,35,0.3)">
+      <div class="motor-header"><span class="motor-num">Motor 02</span><span class="badge badge-amber">construir agora</span></div>
+      <div class="motor-title">Instalação e montagem</div>
+      <div class="motor-desc">Cobrar pelo serviço técnico. Prensagem no cliente = ticket 40–60% maior.</div>
+      <div class="motor-val">R$15–25k<span class="motor-val-sub">/mês potencial</span></div>
+    </div>
+    <div class="motor-card" style="border-color:rgba(167,139,250,0.3)">
+      <div class="motor-header"><span class="motor-num">Motor 03</span><span class="badge badge-purple">jogo longo</span></div>
+      <div class="motor-title">Suporte preventivo</div>
+      <div class="motor-desc">R$350/empresa/mês. 20 contratos = R$7k garantido. Transforma transacional em recorrente.</div>
+      <div class="motor-val">R$7–15k<span class="motor-val-sub">/mês potencial</span></div>
+    </div>
+  </div>
+
+  <div class="ok">Motor 1 + Motor 2 + Motor 3 = R$100k. Não é aposta — é engenharia de receita.</div>
+
+  <hr class="sec-div">
+
+  <div class="sec-label">Posicionamento</div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-title" style="color:var(--coral)">Hoje — problema</div>
+      <div class="card-body">"Mais um fornecedor de mangueiras." Concorre por preço. O cliente sempre acha mais barato. Sem diferencial percebido.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--teal)">Meta — solução</div>
+      <div class="card-body">"Especialista em hidráulica industrial de SJoBV." Resolve parada de produção. Prensa na hora, instala no local. Atende em 2h. Ninguém na região faz isso.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MOTORES -->
+<div id="motores" class="section">
+  <div class="page-header">
+    <div class="page-kicker">Motor 1 + 2 + 3</div>
+    <div class="page-title">Os 3 motores de receita</div>
+    <div class="page-sub">Como cada motor funciona, quanto vale e o que fazer para ativá-lo.</div>
+  </div>
+
+  <div class="sec-label">Motor 1 — Industrial</div>
+  <div class="sec-title" style="margin-bottom:8px">Prospecção ativa em indústrias locais</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div>
+      <div class="step"><div class="step-num" style="background:var(--blue-dim);color:var(--blue)">1</div><div class="step-body"><div class="step-title">Mapeamento</div><div class="step-desc">50 indústrias de SJoBV e região. Google Maps, CIESP, zona industrial. Planilha com 5 colunas.</div></div></div>
+      <div class="step"><div class="step-num" style="background:var(--teal-dim);color:var(--teal)">2</div><div class="step-body"><div class="step-title">Primeiro contato</div><div class="step-desc">Ligação ou WhatsApp. Não venda. Descubra se usam mangueiras e qual a dor atual.</div></div></div>
+      <div class="step"><div class="step-num" style="background:var(--amber-dim);color:var(--amber)">3</div><div class="step-body"><div class="step-title">Visita técnica</div><div class="step-desc">70% ouvindo. 4 perguntas-chave. Mostre a prensagem. Diferencie antes de precificar.</div></div></div>
+      <div class="step" style="margin-bottom:0"><div class="step-num" style="background:var(--coral-dim);color:var(--coral)">4</div><div class="step-body"><div class="step-title">Proposta de solução</div><div class="step-desc">Não tabela de preço. Problema identificado + solução específica + prazo + valor.</div></div></div>
+    </div>
+    <div>
+      <div class="metric" style="margin-bottom:8px"><div class="metric-label">conversão esperada</div><div class="metric-val">20%</div><div class="metric-sub">contato → cliente ativo</div></div>
+      <div class="metric" style="margin-bottom:8px"><div class="metric-label">ticket médio</div><div class="metric-val">R$3–5k</div><div class="metric-sub">por industrial/mês</div></div>
+      <div class="metric"><div class="metric-label">LTV 12 meses</div><div class="metric-val">R$38–56k</div><div class="metric-sub">por cliente industrial</div></div>
+    </div>
+  </div>
+
+  <hr class="sec-div">
+
+  <div class="sec-label">Motor 2 — Instalação</div>
+  <div class="sec-title" style="margin-bottom:8px">Cobrar pelo serviço, não só pelo produto</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card">
+      <div class="card-title">O que muda</div>
+      <div class="card-body">Você para de vender mangueira e passa a vender ausência de parada de produção. O serviço inclui diagnóstico + fabricação + prensagem + instalação no local. Tudo na planta do cliente.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Como precificar</div>
+      <div class="card-body">Material + mão de obra de instalação (mínimo R$120–250 por visita técnica dependendo do escopo). Urgência tem adicional. Mostre o custo de 1h de parada de produção para justificar.</div>
+    </div>
+  </div>
+  <div class="warn">Não saia oferecendo instalação sem cobrar. "Vou dar de brinde a instalação" destrói o valor do serviço. Desde o começo: o serviço tem preço.</div>
+
+  <hr class="sec-div">
+
+  <div class="sec-label">Motor 3 — Suporte preventivo</div>
+  <div class="sec-title" style="margin-bottom:8px">R$350/empresa/mês — receita recorrente</div>
+  <div class="g3" style="margin-bottom:12px">
+    <div class="card">
+      <div class="card-title">O que entra no plano</div>
+      <div class="card-body">1 visita técnica mensal. Checklist de mangueiras críticas. Relatório de itens com vida útil vencendo. Atendimento prioritário em urgências. Material com desconto de 10%.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Quando oferecer</div>
+      <div class="card-body">Logo após resolver um problema urgente. Esse é o momento de ouro: "Posso fazer isso todo mês de forma preventiva por R$350 — você nunca vai ter parada por mangueira."</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Conta de padaria</div>
+      <div class="card-body">10 contratos = R$3.500/mês garantido. 20 contratos = R$7.000/mês. Mais compras avulsas dos mesmos clientes. Um contrato ativo vale R$4.200/ano só no plano.</div>
+    </div>
+  </div>
+  <div class="ok">Antes de criar produto formal, faça 3 contratos informais com quem já confia em você. Valide o que entra no plano, a frequência e o preço real que pagam.</div>
+</div>
+
+<!-- ROADMAP -->
+<div id="roadmap" class="section">
+  <div class="page-header">
+    <div class="page-kicker">12 meses</div>
+    <div class="page-title">Roadmap para R$100k</div>
+    <div class="page-sub">O que fazer e quando — mês a mês, semana a semana.</div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <div class="roadmap-item" style="margin-bottom:6px">
+      <div></div>
+      <div style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;padding:0 4px">Venda / Prospecção</div>
+      <div style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;padding:0 4px">Marketing / Posicionamento</div>
+      <div style="font-size:10px;color:var(--text3);font-family:'DM Mono',monospace;padding:0 4px">Meta</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="rm-period"><strong>Mês 1–2</strong><span>Arranque</span></div>
+      <div class="rm-cell">Mapear 30 indústrias locais. Visitar 5/semana. Apresentar prensagem como diferencial. Fechar 2 novos industriais.</div>
+      <div class="rm-cell">Fotos de prensagem no campo. Perfil Instagram com autoridade técnica. Google Meu Negócio ativado.</div>
+      <div class="rm-cell" style="color:var(--teal)">R$45k</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="rm-period"><strong>Mês 3–4</strong><span>Serviço</span></div>
+      <div class="rm-cell">Lançar instalação com preço. Propor para todos industriais atuais. Script de indicação ativado nos melhores clientes.</div>
+      <div class="rm-cell">1 vídeo/semana de prensagem e instalação. Antes e depois de manutenção corretiva vs preventiva.</div>
+      <div class="rm-cell" style="color:var(--teal)">R$55k</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="rm-period"><strong>Mês 5–6</strong><span>Recorrência</span></div>
+      <div class="rm-cell">Lançar plano suporte R$350/mês. Oferecer para 8 melhores clientes. Meta: 5 contratos. Prospectar transportadoras e agro.</div>
+      <div class="rm-cell">Depoimento em vídeo de cliente que evitou parada de produção. Usar no WhatsApp de prospecção.</div>
+      <div class="rm-cell" style="color:var(--teal)">R$65k</div>
+    </div>
+    <div class="roadmap-item">
+      <div class="rm-period"><strong>Mês 7–9</strong><span>Expansão</span></div>
+      <div class="rm-cell">Expandir suporte para 15 contratos. Revisar preço instalação (+20%). Prospectar cidades vizinhas: Águas da Prata, Casa Branca, Mococa.</div>
+      <div class="rm-cell">Parceria com mecânicas e distribuidoras de máquinas agrícolas. Presença em 1 evento industrial local.</div>
+      <div class="rm-cell" style="color:var(--teal)">R$75k</div>
+    </div>
+    <div class="roadmap-item" style="margin-bottom:0">
+      <div class="rm-period"><strong>Mês 10–12</strong><span>Consolidação</span></div>
+      <div class="rm-cell">20 contratos de suporte. 12–15 industriais em carteira. Avaliar contratar 2º técnico de campo para escalar instalações.</div>
+      <div class="rm-cell">Benchmark: compare CAC e LTV vs 6 meses atrás. Decidir: expandir região ou aprofundar em SJoBV.</div>
+      <div class="rm-cell" style="color:var(--teal)">R$100k</div>
+    </div>
+  </div>
+
+  <div class="info-box">Essa é engenharia de receita, não sorte. Motor 1 (R$45k) + Motor 2 (R$20k) + Motor 3 (R$10k com 28 contratos) = R$75k em 6 meses, R$100k em 12 meses.</div>
+</div>
+
+<!-- PROSPECÇÃO -->
+<div id="prospeccao" class="section">
+  <div class="page-header">
+    <div class="page-kicker">Motor 1 — detalhe</div>
+    <div class="page-title">Prospecção industrial</div>
+    <div class="page-sub">De onde tirar leads, como qualificá-los e quem priorizar primeiro.</div>
+  </div>
+
+  <div class="sec-label">Onde encontrar leads</div>
+  <div class="g2" style="margin-bottom:16px">
+    <div>
+      <div class="step"><div class="step-num" style="background:var(--blue-dim);color:var(--blue)">1</div><div class="step-body"><div class="step-title">Google Maps</div><div class="step-desc">Buscar "indústria São João da Boa Vista". Filtrar por metalúrgica, alimentícia, têxtil, plásticos, agro. Anotar nome, telefone, endereço.</div></div></div>
+      <div class="step"><div class="step-num" style="background:var(--teal-dim);color:var(--teal)">2</div><div class="step-body"><div class="step-title">CIESP regional</div><div class="step-desc">Diretório de associados por cidade. Empresas cadastradas = empresas sérias.</div></div></div>
+      <div class="step"><div class="step-num" style="background:var(--amber-dim);color:var(--amber)">3</div><div class="step-body"><div class="step-title">Zona Industrial SJoBV</div><div class="step-desc">Visita pessoal. Anota as placas de todas as empresas. 1h de trabalho vale 10h de pesquisa online.</div></div></div>
+      <div class="step" style="margin-bottom:0"><div class="step-num" style="background:var(--coral-dim);color:var(--coral)">4</div><div class="step-body"><div class="step-title">LinkedIn</div><div class="step-desc">Filtrar por SJoBV + setor industrial. Encontra o responsável de manutenção diretamente.</div></div></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:8px">
+        <div class="card-title">Planilha de prospecção — 5 colunas</div>
+        <div class="step" style="margin-top:8px"><div class="step-num" style="background:var(--bg3);color:var(--text2)">A</div><div class="step-body"><div class="step-title">Empresa</div><div class="step-desc">Nome + setor</div></div></div>
+        <div class="step"><div class="step-num" style="background:var(--bg3);color:var(--text2)">B</div><div class="step-body"><div class="step-title">Contato</div><div class="step-desc">Nome do responsável de manutenção</div></div></div>
+        <div class="step"><div class="step-num" style="background:var(--bg3);color:var(--text2)">C</div><div class="step-body"><div class="step-title">Status</div><div class="step-desc">Novo / Contatado / Visita / Proposta / Cliente / Perdido</div></div></div>
+        <div class="step"><div class="step-num" style="background:var(--bg3);color:var(--text2)">D</div><div class="step-body"><div class="step-title">Último contato</div><div class="step-desc">Data — se +30 dias sem resposta, reativar</div></div></div>
+        <div class="step" style="margin-bottom:0"><div class="step-num" style="background:var(--bg3);color:var(--text2)">E</div><div class="step-body"><div class="step-title">Observação</div><div class="step-desc">Dor identificada, próximo passo</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Quem priorizar</div>
+  <div class="g2" style="margin-bottom:12px">
+    <div class="card" style="border-color:var(--teal-border)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><div class="card-title">Metalúrgicas e máquinas</div><span class="badge badge-teal">Prioridade 1</span></div>
+      <div class="card-body">Usam mangueira hidráulica pesada. Alta frequência de troca. Ticket alto. Compradores técnicos que valorizam qualidade.</div>
+    </div>
+    <div class="card" style="border-color:var(--teal-border)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><div class="card-title">Agroindústria e cooperativas</div><span class="badge badge-teal">Prioridade 1</span></div>
+      <div class="card-body">Safra = urgência = aceita pagar mais para não parar. SJoBV tem polo forte nesse setor. Argumento preventivo funciona muito bem.</div>
+    </div>
+    <div class="card" style="border-color:var(--amber-border)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><div class="card-title">Transportadoras</div><span class="badge badge-amber">Prioridade 2</span></div>
+      <div class="card-body">Frota exige manutenção constante. Ticket médio. Boa recorrência. Abordar o gerente de manutenção da frota.</div>
+    </div>
+    <div class="card" style="border-color:var(--amber-border)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><div class="card-title">Indústria alimentícia</div><span class="badge badge-amber">Prioridade 2</span></div>
+      <div class="card-body">Mangueiras PVC e pneumáticas. Vigilância sanitária exige troca periódica — cria contrato natural.</div>
+    </div>
+  </div>
+
+  <div class="sec-label">Funil realista — 1 mês de prospecção</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="funnel-item"><div class="funnel-label">Empresas contatadas</div><div class="funnel-bar-bg"><div class="funnel-bar" style="width:100%;background:var(--blue)"></div></div><div class="funnel-val">20</div></div>
+    <div class="funnel-item"><div class="funnel-label">Respostas positivas</div><div class="funnel-bar-bg"><div class="funnel-bar" style="width:60%;background:var(--teal)"></div></div><div class="funnel-val">12</div></div>
+    <div class="funnel-item"><div class="funnel-label">Visitas realizadas</div><div class="funnel-bar-bg"><div class="funnel-bar" style="width:40%;background:var(--amber)"></div></div><div class="funnel-val">8</div></div>
+    <div class="funnel-item"><div class="funnel-label">Propostas enviadas</div><div class="funnel-bar-bg"><div class="funnel-bar" style="width:30%;background:var(--coral)"></div></div><div class="funnel-val">6</div></div>
+    <div class="funnel-item" style="margin-bottom:0"><div class="funnel-label">Clientes fechados</div><div class="funnel-bar-bg"><div class="funnel-bar" style="width:15%;background:var(--purple)"></div></div><div class="funnel-val">2–3</div></div>
+  </div>
+  <div class="warn">5 contatos novos por semana, sem falhar. Essa é a única métrica do Motor 1. Uma semana parado = efeito no caixa 60 dias depois.</div>
+</div>
+
+<!-- SCRIPTS -->
+<div id="scripts" class="section">
+  <div class="page-header">
+    <div class="page-kicker">Comunicação</div>
+    <div class="page-title">Scripts de venda</div>
+    <div class="page-sub">Palavra por palavra — o que falar em cada situação real.</div>
+  </div>
+
+  <div id="script-tabs" class="tabs">
+    <div class="tab active" onclick="switchTab('sc1')">Ligação fria</div>
+    <div class="tab" onclick="switchTab('sc2')">WhatsApp</div>
+    <div class="tab" onclick="switchTab('sc3')">Visita técnica</div>
+    <div class="tab" onclick="switchTab('sc4')">Proposta</div>
+  </div>
+
+  <!-- LIGAÇÃO FRIA -->
+  <div id="sc1" class="tab-content">
+    <div class="info-box">Objetivo da ligação: agendar visita. Não vender. A meta é chegar na empresa.</div>
+    <div class="script">
+      <div class="script-label">Abertura — primeiros 10 segundos</div>
+      <div class="script-text">"Boa tarde, meu nome é Leonardo, da Beraldo Mangueiras aqui de São João. Posso falar com o responsável de manutenção ou compras de vocês?"</div>
+    </div>
+    <div class="script">
+      <div class="script-label">Ao ser transferido</div>
+      <div class="script-text">"[Nome], tudo bem? Sou o Leonardo, da Beraldo Mangueiras — somos daqui de SJoBV mesmo. A gente presta serviço de manutenção e fornecimento de mangueiras hidráulicas, pneumáticas e conexões pra indústrias da região. Vocês usam esse tipo de material na operação de vocês?"</div>
+    </div>
+    <div class="script">
+      <div class="script-label">Se responder "sim"</div>
+      <div class="script-text">"Que ótimo. A gente tem uma máquina de prensagem que faz o serviço aqui ou no cliente, sem precisar mandar peça pra fora. Posso passar aí essa semana pra apresentar e ver se faz sentido pro que vocês precisam — seria quinta ou sexta melhor pra você?"</div>
+    </div>
+    <div class="script">
+      <div class="script-label">Se responder "já tenho fornecedor"</div>
+      <div class="script-text">"Entendo! Muitos clientes nossos também tinham antes de nos conhecer. Não quero tomar espaço de ninguém, só quero mostrar o que a gente faz — principalmente a prensagem no cliente, que pouca gente da região oferece. Posso passar 15 minutos só pra apresentar? Se não fizer sentido, sem problema nenhum."</div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP -->
+  <div id="sc2" class="tab-content" style="display:none">
+    <div class="info-box">Regra do WhatsApp: curto, direto, sem PDF na primeira mensagem. Mensagem longa no primeiro contato = sem resposta.</div>
+    <div class="script">
+      <div class="script-label">Primeira mensagem</div>
+      <div class="script-text">"Olá [Nome], tudo bem? Sou o Leonardo da Beraldo Mangueiras, de São João. Trabalho com manutenção e fornecimento de mangueiras hidráulicas pra indústrias da região. Vocês usam esse tipo de material? Quero apresentar um serviço diferente que a gente oferece."</div>
+    </div>
+    <div class="script">
+      <div class="script-label">Sem resposta em 2 dias — reativação</div>
+      <div class="script-text">"[Nome], só passando aqui novamente. A Beraldo faz prensagem hidráulica diretamente na empresa do cliente — sem parar a produção. É algo que pouca gente na região oferece. Teria 15 minutos essa semana pra eu passar aí?"</div>
+    </div>
+    <div class="script">
+      <div class="script-label">Se responder com interesse</div>
+      <div class="script-text">"Ótimo! Posso ir pessoalmente apresentar. Você prefere essa semana ou semana que vem? Tenho horário na terça de manhã ou quinta à tarde — qual fica melhor?"</div>
+    </div>
+  </div>
+
+  <!-- VISITA -->
+  <div id="sc3" class="tab-content" style="display:none">
+    <div class="info-box">Regra da visita: 70% ouvindo, 30% falando. Quem faz as melhores perguntas fecha mais. Não chegue com tabela de preço.</div>
+    <div class="script">
+      <div class="script-label">Abertura</div>
+      <div class="script-text">"Obrigado por me receber. Antes de falar qualquer coisa sobre o que a gente faz, quero entender um pouco da operação de vocês. Posso fazer umas perguntas rápidas?"</div>
+    </div>
+    <div class="script">
+      <div class="script-label">As 4 perguntas que você precisa fazer</div>
+      <div class="script-text">1. "Vocês usam mangueiras hidráulicas, pneumáticas ou PVC na produção?"<br><br>2. "Quando precisa trocar, o processo hoje é como? Manda pra fora ou resolve aqui mesmo?"<br><br>3. "Já teve alguma parada de produção por problema de mangueira? Como foi?"<br><br>4. "Tem alguém responsável pela manutenção preventiva ou é mais corretivo?"</div>
+    </div>
+    <div class="script">
+      <div class="script-label">Apresentação — depois de ouvir as respostas</div>
+      <div class="script-text">"Entendi. O que a Beraldo faz diferente é: a gente traz a prensagem até vocês. Posso fabricar e instalar a mangueira aqui na planta, sem precisar parar a máquina e mandar peça pra fora. Tempo médio de atendimento: 2 horas. Isso resolve justamente o [problema que ele mencionou]."</div>
+    </div>
+    <div class="script">
+      <div class="script-label">Fechamento — sempre com próximo passo</div>
+      <div class="script-text">"Vou te mandar uma proposta específica pro que você me descreveu. Prefere por WhatsApp ou e-mail? E posso ligar na [dia] pra ver o que você achou?"</div>
+    </div>
+  </div>
+
+  <!-- PROPOSTA -->
+  <div id="sc4" class="tab-content" style="display:none">
+    <div class="info-box">Regra da proposta: solução, não lista de preços. Proposta com problema + solução + valor gera conversa. Tabela de itens vai pra gaveta.</div>
+    <div class="script">
+      <div class="script-label">Estrutura da mensagem de proposta (WhatsApp ou e-mail)</div>
+      <div class="script-text">"[Nome], conforme nossa conversa de [dia], segue o que preparei pra vocês:<br><br>Situação identificada: [o que ele te contou — ex: mangueira do cilindro X está com vazamento frequente]<br><br>O que a Beraldo faz: fabricação e instalação da mangueira [especificação] com prensagem hidráulica na planta de vocês, sem parada de produção.<br><br>Prazo de atendimento: até 24h após pedido.<br><br>Valor: R$[X] — inclui material + mão de obra.<br><br>Posso fechar pra essa semana já? Qualquer dúvida, pode me chamar."</div>
+    </div>
+    <div class="script">
+      <div class="script-label">Upsell para contrato de suporte — após primeira entrega</div>
+      <div class="script-text">"[Nome], que bom que resolvemos! Uma coisa que quero te apresentar: a gente tem um plano de suporte mensal por R$350 onde eu visito vocês todo mês, faço o checklist preventivo de mangueiras críticas e vocês nunca mais param por isso. Posso te mandar o detalhe?"</div>
+    </div>
+  </div>
+</div>
+
+<!-- OBJEÇÕES -->
+<div id="objecoes" class="section">
+  <div class="page-header">
+    <div class="page-kicker">Vendas</div>
+    <div class="page-title">Objeções e respostas</div>
+    <div class="page-sub">Prepare a resposta antes de ouvir a pergunta. As mesmas objeções se repetem sempre.</div>
+  </div>
+
+  <div class="card">
+    <div class="obj-item">
+      <div class="obj-q">"Já tenho fornecedor."</div>
+      <div class="obj-a">"Ótimo — então você já sabe o quanto é crítico ter fornecedor de confiança. Não quero substituir ninguém, só quero ser sua segunda opção quando o fornecedor atual não conseguir atender. Posso deixar meu contato e mostrar o que a gente faz em 15 minutos?"</div>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+    <div class="obj-item">
+      <div class="obj-q">"Seu preço é mais caro."</div>
+      <div class="obj-a">"Provavelmente sim no item. Mas o serviço inclui prensagem e instalação no local, sem você mandar peça pra fora nem parar máquina. Quanto custa uma hora de parada na produção de vocês? Na maioria dos clientes nossos, o serviço completo sai mais barato que a parada."</div>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+    <div class="obj-item">
+      <div class="obj-q">"Não tenho tempo agora."</div>
+      <div class="obj-a">"Sem problema. Posso ligar na semana que vem? Qual o melhor dia pra você — terça ou quarta?" — Sempre ofereça duas opções. Nunca termine com pergunta aberta.</div>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+    <div class="obj-item">
+      <div class="obj-q">"Manda uma proposta por e-mail."</div>
+      <div class="obj-a">"Claro, posso mandar. Mas pra proposta fazer sentido, preciso entender o que vocês usam — senão fica genérico e não vai te ajudar. Posso fazer 3 perguntas rápidas agora mesmo pra personalizar?"</div>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+    <div class="obj-item" style="margin-bottom:0">
+      <div class="obj-q">"Vou pensar e te retorno."</div>
+      <div class="obj-a">"Claro! Só pra eu conseguir te ajudar melhor: qual é a principal dúvida que você precisa resolver pra tomar essa decisão?" — Nunca deixe o follow-up indefinido. Marque dia e hora para voltar a contatar.</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEMANA PADRÃO -->
+<div id="semana" class="section">
+  <div class="page-header">
+    <div class="page-kicker">Execução</div>
+    <div class="page-title">Semana padrão de prospecção</div>
+    <div class="page-sub">O que fazer em cada dia. Nunca começar segunda sem lista pronta.</div>
+  </div>
+
+  <div class="card" style="overflow-x:auto">
+    <table class="week-table">
+      <thead>
+        <tr>
+          <th>Dia</th>
+          <th>Manhã</th>
+          <th>Tarde</th>
+          <th>Ação comercial chave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-blue">Segunda</span></td>
+          <td>Revisar planilha: quem reativar, quem seguir.</td>
+          <td>Pesquisar 5 novas empresas.</td>
+          <td>Agendar 3 ligações e 2 visitas da semana.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-teal">Terça</span></td>
+          <td>2–3 ligações frias para empresas novas.</td>
+          <td>1 visita técnica agendada.</td>
+          <td>Enviar proposta de quem visitou na semana anterior.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-amber">Quarta</span></td>
+          <td>Follow-up de propostas abertas (ligar, não só mensagem).</td>
+          <td>2 ligações para leads frios sem resposta há 7+ dias.</td>
+          <td>Atualizar status de todos na planilha.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-coral">Quinta</span></td>
+          <td>1–2 visitas técnicas. Melhor dia para industrial.</td>
+          <td>Foto/vídeo de campo para Instagram e WhatsApp.</td>
+          <td>Pedir indicação pra cliente que fechou recentemente.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-purple">Sexta</span></td>
+          <td>Follow-up final em abertos. Fechar o que estiver quente.</td>
+          <td>Anotar o que funcionou e o que não funcionou.</td>
+          <td>Preparar lista da semana seguinte.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="g4" style="margin-top:12px">
+    <div class="metric"><div class="metric-label">meta semanal</div><div class="metric-val">5</div><div class="metric-sub">novos contatos</div></div>
+    <div class="metric"><div class="metric-label">propostas</div><div class="metric-val">3</div><div class="metric-sub">por semana</div></div>
+    <div class="metric"><div class="metric-label">visitas</div><div class="metric-val">2</div><div class="metric-sub">por semana</div></div>
+    <div class="metric"><div class="metric-label">follow-ups</div><div class="metric-val">5+</div><div class="metric-sub">em abertos</div></div>
+  </div>
+
+  <div class="warn">A média de follow-ups para fechar B2B industrial é 5 a 7 contatos. Um WhatsApp sem resposta não é "não" — é ausência de atenção naquele momento.</div>
+</div>
+
+<!-- PMF & PILARES -->
+<div id="pmf" class="section">
+  <div class="page-header">
+    <div class="page-kicker">Framework G4</div>
+    <div class="page-title">PMF e os 4 pilares de growth</div>
+    <div class="page-sub">O que o curso ensinou e como se aplica diretamente à Beraldo.</div>
+  </div>
+
+  <div class="ac ac-teal" style="margin-bottom:16px">
+    <strong>Diagnóstico BMC</strong>
+    <p>Você tem PMF — clientes voltam, indicam e dependem. O problema não é produto. É aquisição sistemática e receita recorrente. O modelo atual é 100% transacional.</p>
+  </div>
+
+  <div class="sec-label">Os 4 pilares</div>
+  <div class="g2" style="margin-bottom:16px">
+    <div class="card">
+      <div class="card-title">1. Mercado</div>
+      <div class="card-body">Seu ICP (cliente ideal) é o técnico de manutenção ou comprador de indústria local de médio porte, que precisa de rapidez + atendimento técnico, e que já foi mal atendido por distribuidor grande.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">2. Produto</div>
+      <div class="card-body">Prensagem hidráulica é o produto âncora. Diferencia da Beraldo de qualquer concorrente que só vende. É o produto que cria dependência e é a porta de entrada industrial.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">3. Canal de aquisição</div>
+      <div class="card-body">Relacional offline: visita presencial, WhatsApp direto, indicação. Não forçar e-commerce. Esse canal carrega seu produto de forma econômica — respeite isso.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">4. Modelo de negócio</div>
+      <div class="card-body">Modelo atual é transacional. Indústria precisa de fornecedor recorrente. O plano de suporte R$350/mês resolve exatamente esse desalinhamento de modelo × mercado.</div>
+    </div>
+  </div>
+
+  <div class="sec-label">MHS — Must Have Score</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="card-title" style="margin-bottom:8px">Pergunta que você precisa fazer aos seus melhores clientes</div>
+    <div class="script">
+      <div class="script-text">"O que você sentiria se a Beraldo fechasse amanhã e você não pudesse mais nos usar?"</div>
+    </div>
+    <div class="step"><div class="step-num" style="background:var(--teal-dim);color:var(--teal)">A</div><div class="step-body"><div class="step-title">Muito desapontado</div><div class="step-desc">PMF confirmado. Entenda esse cliente fundo. É ele que você vai clonar na prospecção.</div></div></div>
+    <div class="step"><div class="step-num" style="background:var(--amber-dim);color:var(--amber)">B</div><div class="step-body"><div class="step-title">Um pouco desapontado</div><div class="step-desc">Potencial. Precisa enxergar mais valor. Ofereça mais serviço antes de upsell.</div></div></div>
+    <div class="step" style="margin-bottom:0"><div class="step-num" style="background:var(--coral-dim);color:var(--coral)">C</div><div class="step-body"><div class="step-title">Não ligaria muito</div><div class="step-desc">Cliente de passagem. Não invista em relacionamento. Atende, mas não prioriza.</div></div></div>
+  </div>
+  <div class="ok">Se menos de 40% dos seus melhores clientes responderem "muito desapontado", o produto precisa evoluir antes de escalar.</div>
+</div>
+
+<!-- CANAIS -->
+<div id="canais" class="section">
+  <div class="page-header">
+    <div class="page-kicker">Framework G4 — canais</div>
+    <div class="page-title">Canais certos para a Beraldo</div>
+    <div class="page-sub">Product Channel Fit: cada produto tem o canal onde a distribuição é mais econômica.</div>
+  </div>
+
+  <div class="sec-label">Ranking de canais — do mais ao menos eficiente</div>
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:13px;color:var(--text)">Prospecção ativa offline (visita, ligação, WhatsApp)</div>
+      <span class="badge badge-teal">Principal</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:13px;color:var(--text)">Indicação de clientes atuais (boca a boca ativo)</div>
+      <span class="badge badge-green">Alto ROI</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:13px;color:var(--text)">Google Meu Negócio + WhatsApp Business</div>
+      <span class="badge badge-blue">Apoio</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+      <div style="font-size:13px;color:var(--text)">Instagram com conteúdo técnico (autoridade local)</div>
+      <span class="badge badge-amber">Médio prazo</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0">
+      <div style="font-size:13px;color:var(--text2)">E-commerce / loja virtual</div>
+      <span class="badge" style="background:var(--bg3);color:var(--text3);border:1px solid var(--border)">Evitar agora</span>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="ac ac-teal">
+      <strong>Por que offline é o canal certo</strong>
+      <p>Mangueira hidráulica industrial não se vende como produto de prateleira. O comprador quer confiança técnica + resposta rápida. Isso só acontece no relacionamento direto. UNCAF da Beraldo: visita → WhatsApp técnico → proposta de contrato.</p>
+    </div>
+    <div class="ac ac-amber">
+      <strong>Indicação ativada — não passiva</strong>
+      <p>Script simples: "Você conhece outra empresa que precisa de fornecedor de mangueiras? Me indica, e na primeira compra deles, você ganha X." Nunca pedir indicação antes de entregar valor. O momento: logo após resolver um problema urgente.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MÉTRICAS -->
+<div id="metricas" class="section">
+  <div class="page-header">
+    <div class="page-kicker">Acompanhamento</div>
+    <div class="page-title">Métricas que importam</div>
+    <div class="page-sub">Simples. O que medir toda semana e todo mês.</div>
+  </div>
+
+  <div class="sec-label">Métricas semanais — você controla</div>
+  <div class="g3" style="margin-bottom:16px">
+    <div class="metric"><div class="metric-label">novos contatos industriais</div><div class="metric-val">5</div><div class="metric-sub">meta por semana</div></div>
+    <div class="metric"><div class="metric-label">propostas enviadas</div><div class="metric-val">3</div><div class="metric-sub">meta por semana</div></div>
+    <div class="metric"><div class="metric-label">novos contratos suporte</div><div class="metric-val">2</div><div class="metric-sub">meta por mês</div></div>
+  </div>
+
+  <div class="sec-label">Métricas mensais — resultado</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="prog-item"><div class="prog-label">Faturamento motor 1 (industrial)</div><div class="prog-bg"><div class="prog-fill" style="width:40%;background:var(--teal)"></div></div><div class="prog-val">meta: R$45k</div></div>
+    <div class="prog-item"><div class="prog-label">Faturamento motor 2 (instalação)</div><div class="prog-bg"><div class="prog-fill" style="width:0%;background:var(--amber)"></div></div><div class="prog-val">meta: R$20k</div></div>
+    <div class="prog-item"><div class="prog-label">Faturamento motor 3 (suporte)</div><div class="prog-bg"><div class="prog-fill" style="width:0%;background:var(--purple)"></div></div><div class="prog-val">meta: R$10k</div></div>
+    <div class="prog-item"><div class="prog-label">Contratos de suporte ativos</div><div class="prog-bg"><div class="prog-fill" style="width:0%;background:var(--blue)"></div></div><div class="prog-val">meta: 20</div></div>
+    <div class="prog-item" style="margin-bottom:0"><div class="prog-label">Taxa de retenção industrial</div><div class="prog-bg"><div class="prog-fill" style="width:70%;background:var(--green)"></div></div><div class="prog-val">meta: 70%</div></div>
+  </div>
+
+  <div class="sec-label">North Star Metric</div>
+  <div class="card">
+    <div class="metric-label" style="font-size:12px">A métrica que, quando sobe, tudo sobe</div>
+    <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--teal);margin:8px 0 4px">Contratos ativos + prensagens no cliente/mês</div>
+    <div style="font-size:13px;color:var(--text2)">Não é faturamento. É a ação que indica que você saiu do transacional e está dentro da operação do cliente.</div>
+  </div>
+</div>
+
+<!-- RISCOS -->
+<div id="riscos" class="section">
+  <div class="page-header">
+    <div class="page-kicker">Anti-growth</div>
+    <div class="page-title">Riscos e armadilhas</div>
+    <div class="page-sub">O que pode destruir o crescimento antes de começar.</div>
+  </div>
+
+  <div class="warn"><strong>Escalar sem saber quem é seu ICP.</strong> Você tem PMF com industrial. Com consumidor final (kit jardim, gás)? Esse segmento ocupa tempo e tem ticket baixo. Crescimento de volume sem crescimento de margem não leva a R$100k.</div>
+  <div class="warn"><strong>Criar o plano de suporte sem testar primeiro.</strong> Faça 3 contratos informais antes de criar produto formal. Valide o que entra, a frequência de visita e o preço real que pagam.</div>
+  <div class="warn"><strong>Investir em canal caro antes de dominar o canal gratuito.</strong> Não gaste com anúncio pago enquanto a prospecção ativa offline não estiver rodando a 5 contatos/semana.</div>
+  <div class="warn"><strong>Crescer sem caixa para suportar o crescimento.</strong> Cada industrial com prazo de pagamento longo precisa de margem para cobrir. Crescimento rápido sem caixa quebra empresa.</div>
+  <div class="warn"><strong>Desistir do follow-up cedo demais.</strong> B2B industrial exige 5 a 7 contatos para fechar. Um WhatsApp sem resposta não é "não".</div>
+  <div class="warn"><strong>Dar instalação de graça.</strong> Uma vez que o cliente acostuma com serviço gratuito, cobrar depois é difícil. Desde o primeiro contato: o serviço tem preço.</div>
+
+  <div class="ok" style="margin-top:4px"><strong>Princípio G4:</strong> Você não precisa de mais produto, mais funcionário nem mais verba agora. Precisa de processo de aquisição sistemático + modelo de retenção ativado + posicionamento de especialista. Com isso, R$100k é consequência.</div>
+</div>
+
+<!-- CHECKLIST SEMANAL -->
+<div id="checklist" class="section">
+  <div class="page-header">
+    <div class="page-kicker">Revisão</div>
+    <div class="page-title">Checklist semanal</div>
+    <div class="page-sub">Clique para marcar. Redefina toda segunda-feira.</div>
+  </div>
+
+  <div class="sec-label" style="margin-bottom:8px">Prospecção</div>
+  <div class="card" style="margin-bottom:12px">
+    <ul class="checklist" id="cl-prospeccao">
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Revisei a planilha de leads no início da semana</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Pesquisei 5 novas empresas (Google Maps / LinkedIn / zona industrial)</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Fiz pelo menos 5 novos contatos (ligação ou WhatsApp)</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Enviei pelo menos 3 propostas</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Fiz follow-up em todos os leads em aberto</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Realizei pelo menos 2 visitas técnicas</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Atualizei o status de todos os leads na planilha</li>
+    </ul>
+  </div>
+
+  <div class="sec-label" style="margin-bottom:8px">Suporte e retenção</div>
+  <div class="card" style="margin-bottom:12px">
+    <ul class="checklist" id="cl-retencao">
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Entrei em contato com todos os clientes industriais ativos (máx 30 dias)</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Ofereci o plano de suporte para pelo menos 1 cliente que ainda não tem</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Pedi indicação para pelo menos 1 cliente que fechou recentemente</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Cobrei serviço de instalação em todas as visitas técnicas (sem dar de graça)</li>
+    </ul>
+  </div>
+
+  <div class="sec-label" style="margin-bottom:8px">Marketing e posicionamento</div>
+  <div class="card" style="margin-bottom:12px">
+    <ul class="checklist" id="cl-marketing">
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Publiquei pelo menos 1 conteúdo técnico (Instagram ou WhatsApp — prensagem, antes/depois)</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Respondi todos os contatos do Google Meu Negócio e Instagram</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Fotografei ou filmei pelo menos 1 serviço realizado</li>
+    </ul>
+  </div>
+
+  <div class="sec-label" style="margin-bottom:8px">Revisão de sexta</div>
+  <div class="card">
+    <ul class="checklist" id="cl-revisao">
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Contei quantos novos contatos fiz essa semana (meta: 5)</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Anotei 1 coisa que funcionou e 1 que não funcionou</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Preparei a lista de contatos para a semana seguinte</li>
+      <li onclick="toggle(this)"><span class="check-box"><span class="check-tick">✓</span></span>Nunca começo segunda sem lista pronta</li>
+    </ul>
+  </div>
+
+  <div style="margin-top:14px;display:flex;gap:8px">
+    <button onclick="resetChecklist()" style="font-size:12px;padding:7px 14px;cursor:pointer;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg3);color:var(--text2);transition:all .15s" onmouseover="this.style.color=this.style.color='var(--text)'" onmouseout="this.style.color='var(--text2)'">Resetar checklist (nova semana)</button>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('#script-tabs .tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).style.display = 'block';
+  event.currentTarget.classList.add('active');
+}
+
+function toggle(li) {
+  li.classList.toggle('checked');
+  const key = 'check_' + li.closest('ul').id + '_' + Array.from(li.parentNode.children).indexOf(li);
+  localStorage.setItem(key, li.classList.contains('checked') ? '1' : '0');
+}
+
+function resetChecklist() {
+  document.querySelectorAll('.checklist li').forEach(li => {
+    li.classList.remove('checked');
+    const key = 'check_' + li.closest('ul').id + '_' + Array.from(li.parentNode.children).indexOf(li);
+    localStorage.setItem(key, '0');
+  });
+}
+
+function loadChecklist() {
+  document.querySelectorAll('.checklist li').forEach(li => {
+    const key = 'check_' + li.closest('ul').id + '_' + Array.from(li.parentNode.children).indexOf(li);
+    if (localStorage.getItem(key) === '1') li.classList.add('checked');
+  });
+}
+
+loadChecklist();
+</script>
+</body>
+</html>
